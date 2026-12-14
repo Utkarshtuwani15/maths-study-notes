@@ -1050,7 +1050,7 @@
     </section>
 
     <!-- Topics Grid -->
-    <section id="notes" class="section animate-in delay-2">
+    <section id="topics" class="section animate-in delay-2">
       <div class="topics-grid">
         <div class="topic-card" onclick="openModal('propositional')">
           <div class="topic-icon"><i class="fas fa-brain"></i></div>
@@ -1081,18 +1081,6 @@
           <div class="topic-icon"><i class="fas fa-equals"></i></div>
           <h3>Key Formulas</h3>
           <p>De Morgan's, quantifier equivalences, important tautologies</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Notes Modal -->
-    <section class="section">
-      <div id="notes-modal" class="modal">
-        <div class="modal-content">
-          <span class="modal-close" onclick="closeModal()">&times;</span>
-          <div id="modal-notes-content">
-            <!-- Content loaded dynamically -->
-          </div>
         </div>
       </div>
     </section>
@@ -1427,6 +1415,7 @@ The resolvent is q ∨ r
     <!-- Footer -->
     <footer>
       <p style="color: var(--text-subtle);">© 2026 Engineering Mathematics-1 Study Hub • Made with ❤️ for exam preparation</p>
+          <p>All the best to be fucked off ✌️ By Utkarsh Tuwani</p>
     </footer>
   </main>
 
@@ -1675,40 +1664,40 @@ The resolvent is q ∨ r
       document.getElementById(`quiz${quizNum}-score`).textContent = `0/${shuffled.length}`;
       document.getElementById(`quiz${quizNum}-progress`).style.width = `0%`;
       document.getElementById(`quiz${quizNum}-result`).style.display = 'none';
-      // Reset result screen
       document.getElementById(`quiz${quizNum}-result`).style.opacity = '0';
       document.getElementById(`quiz${quizNum}-result`).style.transform = 'scale(0.95)';
     }
 
-    function retakeQuiz(quizNum) {
-      score = 0;
-      total = 0;
-      const shuffled = [...currentQuiz.questions].sort(() => Math.random() - 0.5);
-      currentQuiz.questions = shuffled; // Update currentQuiz with new shuffle
-      renderQuestions(shuffled, quizNum);
-      document.getElementById(`quiz${quizNum}-score`).textContent = `0/${shuffled.length}`;
-      document.getElementById(`quiz${quizNum}-progress`).style.width = `0%`;
-      document.getElementById(`quiz${quizNum}-result`).style.display = 'none';
-    }
-
     // ===== MODAL FUNCTIONS =====
 
+    let modalCloseTimer = null;
+
     function openModal(tabName) {
-      closeModal();
+      // Cancel any pending close so a quick reopen doesn't flash-and-close
+      if (modalCloseTimer) {
+        clearTimeout(modalCloseTimer);
+        modalCloseTimer = null;
+      }
       const modal = document.getElementById('notes-modal');
       const tabContent = document.getElementById(tabName).innerHTML;
-      document.getElementById('modal-notes-content').innerHTML = tabContent;
-      // Force reflow for animation
+
+      // Strip quiz containers so element IDs stay unique in the modal copy
+      const temp = document.createElement('div');
+      temp.innerHTML = tabContent;
+      temp.querySelectorAll('.quiz-container').forEach(el => el.remove());
+      document.getElementById('modal-notes-content').innerHTML = temp.innerHTML;
+
       modal.style.display = 'block';
       void modal.offsetWidth; // Trigger reflow
       modal.classList.add('active');
     }
 
     function closeModal() {
-      document.getElementById('notes-modal').classList.remove('active');
-      // Reset display after animation
-      setTimeout(() => {
-        document.getElementById('notes-modal').style.display = 'none';
+      const modal = document.getElementById('notes-modal');
+      modal.classList.remove('active');
+      modalCloseTimer = setTimeout(() => {
+        modal.style.display = 'none';
+        modalCloseTimer = null;
       }, 300);
     }
 

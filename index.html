@@ -10,23 +10,30 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
-      --bg: #0a0e17;
-      --bg-subtle: #111827;
-      --card: #1a2232;
-      --card-hover: #243044;
+      --bg: #06090f;
+      --bg-subtle: #0d1117;
+      --card: #161b22;
+      --card-hover: #21262d;
       --primary: #00d4aa;
       --primary-bright: #00ffcc;
       --accent: #ff6b6b;
       --accent-soft: #ff8c42;
-      --secondary: #4d5a7a;
-      --muted: #6b7a96;
+      --secondary: #727cf5;
+      --muted: #6e7681;
       --text: #f0f4f8;
-      --text-subtle: #8892b0;
-      --border: #2a364f;
-      --success: #00c853;
-      --warning: #ffaa2b;
-      --radius: 12px;
-      --max-width: 1200px;
+      --text-subtle: #8b949e;
+      --border: #30363d;
+      --success: #43b581;
+      --warning: #f6c177;
+      --radius: 16px;
+      --max-width: 1280px;
+
+      /* Enhanced gradient colors */
+      --gradient-start: #0a0e17;
+      --gradient-end: #1a223d;
+      --gradient-accent: #00d4aa;
+      --gradient-secondary: #727cf5;
+      --gradient-tertiary: #ff6b6b;
     }
 
     * {
@@ -46,25 +53,210 @@
       overflow-x: hidden;
     }
 
-    /* Background atmosphere */
+    /* Background atmosphere with animated gradients */
     .bg-atmosphere {
       position: fixed;
       inset: 0;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0, 212, 170, 0.08) 0%, transparent 50%),
-        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255, 107, 107, 0.05) 0%, transparent 50%),
-        radial-gradient(ellipse 70% 60% at 60% 20%, rgba(77, 90, 122, 0.15) 0%, transparent 50%);
+      background:
+        radial-gradient(ellipse 100% 60% at 20% 30%, rgba(0, 212, 170, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 60% at 80% 70%, rgba(114, 124, 245, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 50% at 50% 50%, rgba(255, 107, 107, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
       pointer-events: none;
       z-index: 0;
+      animation: bgShift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
     }
 
     .noise-overlay {
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,<svg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'><filter id='noise'><stdDeviation>0.5</stdDeviation></filter><rect width='256' height='256' filters='url(#noise)'/></svg>");
-      opacity: 0.03;
+      background-image: url("data:image/svg+xml,<svg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'><filter id='noise'><stdDeviation>0.8</stdDeviation></filter><rect width='256' height='256' filters='url(#noise)'/></svg>");
+      opacity: 0.04;
       pointer-events: none;
       z-index: 0;
+    }
+
+    /* Floating decorative shapes */
+    .decorative-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: floatShape 15s ease-in-out infinite;
+    }
+
+    .shape-1 {
+      width: 300px;
+      height: 300px;
+      background: rgba(0, 212, 170, 0.08);
+      top: -100px;
+      left: -100px;
+      animation-duration: 20s;
+    }
+
+    .shape-2 {
+      width: 200px;
+      height: 200px;
+      background: rgba(114, 124, 245, 0.07);
+      bottom: -50px;
+      right: -50px;
+      animation-duration: 25s;
+      animation-direction: reverse;
+    }
+
+    .shape-3 {
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 107, 107, 0.06);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-duration: 18s;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    /* Pulse animation for active tab */
+    .tab-btn.active {
+      animation: tabPulse 0.5s ease-out;
+    }
+
+    @keyframes tabPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* Stagger entrance animation for quiz questions */
+    .question {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: questionEntrance 0.6s ease forwards;
+    }
+
+    .question:nth-child(1) { animation-delay: 0.1s; }
+    .question:nth-child(2) { animation-delay: 0.2s; }
+    .question:nth-child(3) { animation-delay: 0.3s; }
+    .question:nth-child(4) { animation-delay: 0.4s; }
+    .question:nth-child(5) { animation-delay: 0.5s; }
+
+    @keyframes questionEntrance {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Shake animation for incorrect answer */
+    .incorrect {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-10px); }
+      80% { transform: translateX(10px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Correct glow effect */
+    .correct {
+      box-shadow: 0 0 20px rgba(0, 212, 170, 0.5);
+      border-color: var(--primary);
+    }
+
+    /* Progress bar background */
+    .progress-bar-bg {
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-bright));
+      border-radius: 4px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Modal overlay with blur */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+    }
+
+    /* Button styles */
+    .btn {
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      border: none;
+      border-radius: var(--radius);
+      color: var(--bg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+      min-width: 180px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .option-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .topic-card:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 4px;
     }
 
     /* Header */
@@ -206,8 +398,9 @@
       padding: 2rem;
       position: relative;
       overflow: hidden;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
       border: 1px solid var(--border);
+      cursor: default;
     }
 
     .topic-card::before {
@@ -223,66 +416,102 @@
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
+    .topic-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
     .topic-card:hover {
-      transform: translateY(-8px) scale(1.02);
+      transform: translateY(-12px) scale(1.03);
       border-color: var(--primary);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--primary);
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px var(--primary),
+        0 0 30px rgba(0, 212, 170, 0.15);
     }
 
     .topic-card:hover::before {
       transform: scaleX(1);
     }
 
+    .topic-card:hover::after {
+      opacity: 1;
+    }
+
     .topic-card:hover .topic-icon {
+      transform: scale(1.1) rotate(5deg);
       color: var(--primary);
     }
 
-    .topic-card:hover .topic-card h3 {
+    .topic-card:hover h3 {
       color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .topic-card:active {
+      transform: translateY(-4px) scale(0.98);
     }
 
     .topic-icon {
-      width: 56px;
-      height: 56px;
-      background: linear-gradient(135deg, rgba(0, 212, 170, 0.2), rgba(0, 255, 204, 0.1));
-      border-radius: 12px;
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, rgba(0, 212, 170, 0.3), rgba(0, 255, 204, 0.15));
+      border: 2px solid rgba(0, 212, 170, 0.4);
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 1.25rem;
-      transition: all 0.3s ease;
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(0, 212, 170, 0.2);
+    }
+
+    .topic-icon:hover {
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      color: var(--bg);
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 6px 30px rgba(0, 212, 170, 0.3);
     }
 
     .topic-card h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       font-weight: 500;
       margin-bottom: 0.75rem;
-      transition: color 0.3s ease;
+      transition: color 0.3s ease, transform 0.3s ease;
     }
 
     .topic-card p {
       color: var(--text-subtle);
-      font-size: 0.875rem;
-      line-height: 1.6;
+      font-size: 0.9rem;
+      line-height: 1.7;
     }
 
     .topic-card .btn {
       width: 100%;
-      margin-top: 1.25rem;
-      padding: 0.875rem 1.5rem;
+      margin-top: 1.5rem;
+      padding: 1rem 2rem;
       background: linear-gradient(135deg, var(--primary), var(--primary-bright));
       border: none;
       border-radius: var(--radius);
       color: var(--bg);
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       position: relative;
       overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
     }
 
     .topic-card .btn::before {
@@ -292,7 +521,7 @@
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
       transition: left 0.5s;
     }
 
@@ -301,12 +530,33 @@
     }
 
     .topic-card .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 212, 170, 0.3);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4);
     }
 
     .topic-card .btn:active {
-      transform: translateY(0);
+      transform: translateY(0) scale(0.98);
+    }
+
+    .topic-card .btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .topic-card .btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--bg);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .topic-card .btn:hover::after {
+      transform: scaleX(1);
     }
 
     /* Modal */
@@ -317,11 +567,18 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
-      z-index: 100;
+      background: var(--bg);
+      z-index: 1000;
       align-items: center;
       justify-content: center;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 999;
     }
 
     .modal.active {
@@ -331,12 +588,13 @@
     .modal-content {
       background: var(--card);
       border-radius: var(--radius);
-      width: 95%;
-      max-width: 900px;
+      width: 90%;
+      max-width: 600px;
       max-height: 90vh;
       overflow-y: auto;
+      padding: 2rem;
       transform: scale(0.9) translateY(20px);
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
     }
 
     .modal.active .modal-content {
@@ -345,8 +603,8 @@
 
     .modal-close {
       position: absolute;
-      top: 1.5rem;
-      right: 2rem;
+      top: 1rem;
+      right: 1.5rem;
       width: 40px;
       height: 40px;
       background: transparent;
@@ -359,14 +617,13 @@
     }
 
     .modal-close:hover {
-      color: var(--accent);
+      color: var(--primary);
     }
 
-    .modal-close::after {
-      content: '×';
+    .modal-close:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
-
-    .modal h2 {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1.75rem;
       font-weight: 600;
@@ -497,34 +754,76 @@
       font-size: 0.9375rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .option-btn:hover::before {
+      opacity: 1;
     }
 
     .option-btn:hover {
       border-color: var(--primary);
       background: rgba(0, 212, 170, 0.1);
-      transform: translateX(4px);
+      transform: translateX(4px) scale(1.02);
+    }
+
+    .option-btn:active {
+      transform: translateX(2px) scale(0.98);
     }
 
     .option-btn.selected {
       background: var(--primary);
       color: var(--bg);
       border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(0, 212, 170, 0.3);
     }
 
     .option-btn.correct {
       background: var(--success);
       color: var(--bg);
       border-color: var(--success);
+      box-shadow: 0 0 20px rgba(68, 181, 129, 0.4);
+      animation: correctPulse 0.5s ease;
     }
 
     .option-btn.incorrect {
       background: var(--accent);
       color: var(--bg);
       border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+      animation: incorrectShake 0.4s ease;
+    }
+
+    @keyframes correctPulse {
+      0% { box-shadow: 0 0 15px rgba(68, 181, 129, 0.3); }
+      50% { box-shadow: 0 0 30px rgba(68, 181, 129, 0.5); }
+      100% { box-shadow: 0 0 15px rgba(68, 181, 129, 0.3); }
+    }
+
+    @keyframes incorrectShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-5deg); }
+      40% { transform: translateX(8px) rotate(5deg); }
+      60% { transform: translateX(-8px) rotate(-5deg); }
+      80% { transform: translateX(8px) rotate(5deg); }
+      100% { transform: translateX(0) rotate(0deg); }
     }
 
     .result-screen {
@@ -533,15 +832,50 @@
       background: var(--bg-subtle);
       border-radius: var(--radius);
       display: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-screen::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(0, 212, 170, 0.15) 0%, transparent 50%),
+                   radial-gradient(circle at 70% 80%, rgba(114, 124, 245, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .result-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 1.5rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .result-overlay.active {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .result-score {
       font-size: 2.5rem;
       font-weight: 700;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      margin: 0;
     }
 
     .result-feedback {
@@ -549,6 +883,8 @@
       padding: 1rem;
       border-radius: var(--radius);
       font-size: 1rem;
+      text-align: center;
+      min-width: 200px;
     }
 
     .feedback-excellent {
@@ -564,6 +900,36 @@
     .feedback-keep {
       background: rgba(255, 107, 107, 0.2);
       border: 1px solid var(--accent);
+    }
+
+    .result-emoji {
+      font-size: 4rem;
+      margin: 1rem 0;
+    }
+
+    .btn-retake {
+      padding: 0.875rem 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      border: none;
+      border-radius: var(--radius);
+      color: var(--bg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+      width: 100%;
+      max-width: 200px;
+    }
+
+    .btn-retake:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4);
+    }
+
+    .btn-retake:active {
+      transform: translateY(0) scale(0.98);
     }
 
     /* Footer */
@@ -587,6 +953,16 @@
         opacity: 1;
         transform: translateY(0);
       }
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes modalFadeOut {
+      from { opacity: 1; transform: scale(1) translateY(0); }
+      to { opacity: 0; transform: scale(0.95) translateY(20px); }
     }
 
     .animate-in {
@@ -669,7 +1045,7 @@
       <p class="hero-subtitle">Comprehensive study material with topic-wise quizzes — Prepare for your exam with confidence</p>
       <div>
         <button class="btn" onclick="scrollToSection('notes')">Start Learning</button>
-        <button class="btn" style="background: var(--bg-subtle); margin-left: 1rem; border: 1px solid var(--text-subtle);" onclick="scrollToSection('quizzes')">Start Quiz</button>
+        <button class="btn" onclick="scrollToSection('quizzes')">Start Quiz</button>
       </div>
     </section>
 
@@ -726,7 +1102,7 @@
       <h2 style="color: var(--primary); margin: 2rem 0 1.5rem 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem;">Comprehensive Notes</h2>
 
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="prop-logic">Propositional Logic</button>
+        <button class="tab-btn active" data-tab="propositional">Propositional Logic</button>
         <button class="tab-btn" data-tab="proofs">Proofs</button>
         <button class="tab-btn" data-tab="knights">Knights &amp; Knaves</button>
         <button class="tab-btn" data-tab="quantifiers">Quantifiers</button>
@@ -734,29 +1110,39 @@
         <button class="tab-btn" data-tab="formulas">Key Formulas</button>
       </div>
 
-      <div id="prop-logic" class="content-section active">
+      <div id="propositional" class="content-section active">
         <h3>Propositional Logic</h3>
         <p>Study the fundamentals of logical connectives and truth tables.</p>
         <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
           <li><strong>Negation (¬p):</strong> True when p is false, false when p is true</li>
-          <li><strong>Conjunction (p ∧ q):</strong> True only when both p and q are true</li>
-          <li><strong>Disjunction (p ∨ q):</strong> True when at least one is true</li>
-          <li><strong>Implication (p → q):</strong> False only when p is true and q is false</li>
-          <li><strong>Biimplication (p ↔ q):</strong> True when p and q have same truth value</li>
+          <li><strong>Conjunction (p ∧ q):</strong> True only when both p and q are true; false when at least one is false</li>
+          <li><strong>Disjunction (p ∨ q):</strong> True when at least one is true; false only when both are false</li>
+          <li><strong>Implication (p → q):</strong> False only when p is true and q is false; true otherwise (vacuously true when p is false)</li>
+          <li><strong>Biimplication (p ↔ q):</strong> True when p and q have the same truth value; false when they differ</li>
+        </ul>
+        <h4>Precedence Rules</h4>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li>¬ has highest precedence, then ∧, then ∨, then →, then ↔</li>
+          <li>Thus p ∨ q → r means (p ∨ q) → r, not p ∨ (q → r)</li>
         </ul>
         <h4>Key Equivalences</h4>
         <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
-          <li>p → q ≡ ¬p ∨ q</li>
-          <li>p → q ≡ ¬q → ¬p (contrapositive)</li>
-          <li>¬(p ∧ q) ≡ ¬p ∨ ¬q (De Morgan's Law)</li>
-          <li>¬(p ∨ q) ≡ ¬p ∧ ¬q (De Morgan's Law)</li>
+          <li>p → q ≡ ¬p ∨ q (Implication)</li>
+          <li>p → q ≡ ¬q → ¬p (Contrapositive)</li>
+          <li>¬(p ∧ q) ≡ ¬p ∨ ¬q (De Morgan's Law for ∧)</li>
+          <li>¬(p ∨ q) ≡ ¬p ∧ ¬q (De Morgan's Law for ∨)</li>
           <li>¬¬p ≡ p (Double Negation)</li>
+          <li>p ↔ q ≡ (p → q) ∧ (q → p) (Equivalence as bidirectional implication)</li>
+          <li>¬(p ↔ q) ≡ p ↔ ¬q (Negation of equivalence)</li>
+          <li>¬(p → q) ≡ p ∧ ¬q (Negation of implication)</li>
         </ul>
         <h4>Tautologies &amp; Contradictions</h4>
         <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
-          <li><strong>Tautology:</strong> Always true (e.g., p ∨ ¬p)</li>
-          <li><strong>Contradiction:</strong> Always false (e.g., p ∧ ¬p)</li>
-          <li>(p → q) ∨ (q → p) ≡ T — famous tautology</li>
+          <li><strong>Tautology:</strong> Always true regardless of truth values; e.g., p ∨ ¬p, p → p, (p → q) ∨ (q → p)</li>
+          <li><strong>Contradiction:</strong> Always false regardless of truth values; e.g., p ∧ ¬p, p ∧ ¬p, (p → q) ∧ (q → p) ∧ ¬(p ↔ q)</li>
+          <li>(p → q) ∨ (q → p) ≡ T — famous tautology that seems counterintuitive but is logically valid</li>
+          <li>p ∨ ¬p ≡ T (Law of Excluded Middle)</li>
+          <li>p ∧ ¬p ≡ F (Law of Non-Contradiction)</li>
         </ul>
         <div class="quiz-container" style="margin-top: 2rem;">
           <div class="quiz-header">
@@ -1210,7 +1596,7 @@ The resolvent is q ∨ r
       const quizNum = topicToNum[topic] || 1;
 
       // Show the corresponding content section
-      const tabBtn = document.querySelector(`.tab-btn[data-tab="${topic === 'propositional' ? 'prop-logic' : topic}"]`);
+      const tabBtn = document.querySelector(`.tab-btn[data-tab="${topic}"]`);
       if (tabBtn) tabBtn.click();
 
       let questions;
@@ -1258,11 +1644,40 @@ The resolvent is q ∨ r
       }
 
       resultDiv.innerHTML = `
-        <div class="result-score">${score}/${currentQuiz.questions.length} (${Math.round(percentage)}%)</div>
-        <div class="result-feedback ${feedbackClass}">${feedbackText}</div>
-        <button onclick="retakeQuiz(${quizNum})" style="margin-top: 1rem; padding: 0.5rem 1rem; background: var(--primary); color: var(--bg); border: none; border-radius: var(--radius); cursor: pointer;">Retake Quiz</button>
+        <div class="result-overlay">
+          <div class="result-score">${score}/${currentQuiz.questions.length} (${Math.round(percentage)}%)</div>
+          <div class="result-feedback ${feedbackClass}">${feedbackText}</div>
+          <div class="result-emoji">${getEmojiForPercentage(percentage)}</div>
+        </div>
+        <button onclick="retakeQuiz(${quizNum})" class="btn-retake">Retake Quiz</button>
       `;
       resultDiv.style.display = 'block';
+      // Trigger entrance animation
+      requestAnimationFrame(() => {
+        resultDiv.style.opacity = '1';
+        resultDiv.style.transform = 'scale(1)';
+      });
+    }
+
+    function getEmojiForPercentage(percentage) {
+      if (percentage >= 80) return '🏆';
+      if (percentage >= 60) return '👏';
+      if (percentage >= 40) return '📚';
+      return '💪';
+    }
+
+    function retakeQuiz(quizNum) {
+      score = 0;
+      total = 0;
+      const shuffled = [...currentQuiz.questions].sort(() => Math.random() - 0.5);
+      currentQuiz.questions = shuffled; // Update currentQuiz with new shuffle
+      renderQuestions(shuffled, quizNum);
+      document.getElementById(`quiz${quizNum}-score`).textContent = `0/${shuffled.length}`;
+      document.getElementById(`quiz${quizNum}-progress`).style.width = `0%`;
+      document.getElementById(`quiz${quizNum}-result`).style.display = 'none';
+      // Reset result screen
+      document.getElementById(`quiz${quizNum}-result`).style.opacity = '0';
+      document.getElementById(`quiz${quizNum}-result`).style.transform = 'scale(0.95)';
     }
 
     function retakeQuiz(quizNum) {
@@ -1283,12 +1698,28 @@ The resolvent is q ∨ r
       const modal = document.getElementById('notes-modal');
       const tabContent = document.getElementById(tabName).innerHTML;
       document.getElementById('modal-notes-content').innerHTML = tabContent;
+      // Force reflow for animation
+      modal.style.display = 'block';
+      void modal.offsetWidth; // Trigger reflow
       modal.classList.add('active');
     }
 
     function closeModal() {
       document.getElementById('notes-modal').classList.remove('active');
+      // Reset display after animation
+      setTimeout(() => {
+        document.getElementById('notes-modal').style.display = 'none';
+      }, 300);
     }
+
+    // ===== MODAL BACKDROP CLICK =====
+
+    document.getElementById('notes-modal').addEventListener('click', (e) => {
+      const modalInner = document.getElementById('modal-notes-content');
+      if (e.target === e.currentTarget || e.target === modalInner) {
+        closeModal();
+      }
+    });
 
     // ===== TAB SWITCHING =====
 
@@ -1302,14 +1733,25 @@ The resolvent is q ∨ r
       });
     });
 
-    // ===== CLICK OUTSIDE MODAL =====
+    // ===== KEYBOARD NAVIGATION =====
 
-    window.onclick = function(event) {
-      const modal = document.getElementById('notes-modal');
-      if (event.target == modal) {
-        modal.classList.remove('active');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
       }
-    }
+      if (e.key === 'ArrowRight') {
+        const active = document.querySelector('.tab-btn.active');
+        if (active && active.nextElementSibling) {
+          active.nextElementSibling.click();
+        }
+      }
+      if (e.key === 'ArrowLeft') {
+        const active = document.querySelector('.tab-btn.active');
+        if (active && active.previousElementSibling) {
+          active.previousElementSibling.click();
+        }
+      }
+    });
 
     // ===== SMOOTH SCROLL =====
 

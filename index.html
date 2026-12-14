@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Mathematics-1 • Interactive Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --bg-subtle: #111827;
+      --card: #1a2232;
+      --card-hover: #243044;
+      --primary: #00d4aa;
+      --primary-bright: #00ffcc;
+      --accent: #ff6b6b;
+      --accent-soft: #ff8c42;
+      --secondary: #4d5a7a;
+      --muted: #6b7a96;
+      --text: #f0f4f8;
+      --text-subtle: #8892b0;
+      --border: #2a364f;
+      --success: #00c853;
+      --warning: #ffaa2b;
+      --radius: 12px;
+      --max-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background atmosphere */
+    .bg-atmosphere {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0, 212, 170, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255, 107, 107, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse 70% 60% at 60% 20%, rgba(77, 90, 122, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,<svg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'><filter id='noise'><stdDeviation>0.5</stdDeviation></filter><rect width='256' height='256' filters='url(#noise)'/></svg>");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+      background: rgba(10, 14, 23, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--bg);
+    }
+
+    .brand h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 300;
+      font-size: 1.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .nav-link {
+      padding: 0.5rem 1rem;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      color: var(--text-subtle);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: rgba(0, 212, 170, 0.1);
+    }
+
+    .nav-link.active {
+      color: var(--bg);
+      background: var(--primary);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--bg);
+      transition: width 0.3s;
+    }
+
+    .nav-link.active::after {
+      width: 80%;
+    }
+
+    /* Main */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    /* Hero / Welcome Section */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      color: var(--text-subtle);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Topics Grid */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .topic-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid var(--border);
+    }
+
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .topic-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--primary);
+    }
+
+    .topic-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .topic-card:hover .topic-icon {
+      color: var(--primary);
+    }
+
+    .topic-card:hover .topic-card h3 {
+      color: var(--primary);
+    }
+
+    .topic-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, rgba(0, 212, 170, 0.2), rgba(0, 255, 204, 0.1));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      transition: all 0.3s ease;
+    }
+
+    .topic-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      transition: color 0.3s ease;
+    }
+
+    .topic-card p {
+      color: var(--text-subtle);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .topic-card .btn {
+      width: 100%;
+      margin-top: 1.25rem;
+      padding: 0.875rem 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      border: none;
+      border-radius: var(--radius);
+      color: var(--bg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .topic-card .btn:hover::before {
+      left: 100%;
+    }
+
+    .topic-card .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 212, 170, 0.3);
+    }
+
+    .topic-card .btn:active {
+      transform: translateY(0);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border-radius: var(--radius);
+      width: 95%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .modal.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: none;
+      color: var(--text-subtle);
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      color: var(--accent);
+    }
+
+    .modal-close::after {
+      content: '×';
+    }
+
+    .modal h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--card-subtle, var(--bg-subtle));
+      border-radius: calc(var(--radius) - 4px);
+      padding: 0.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.75rem 1rem;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius);
+      color: var(--text-subtle);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: rgba(0, 212, 170, 0.1);
+    }
+
+    .tab-btn.active {
+      color: var(--bg);
+      background: var(--primary);
+    }
+
+    .content-section {
+      display: none;
+    }
+
+    .content-section.active {
+      display: block;
+    }
+
+    /* Quiz */
+    .quiz-container {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    .quiz-score {
+      color: var(--text-subtle);
+      font-size: 0.875rem;
+    }
+
+    .quiz-progress {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .question {
+      margin: 2rem 0;
+    }
+
+    .question-number {
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .question-text {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .option-btn {
+      padding: 0.875rem 1rem;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: rgba(0, 212, 170, 0.1);
+      transform: translateX(4px);
+    }
+
+    .option-btn.selected {
+      background: var(--primary);
+      color: var(--bg);
+      border-color: var(--primary);
+    }
+
+    .option-btn.correct {
+      background: var(--success);
+      color: var(--bg);
+      border-color: var(--success);
+    }
+
+    .option-btn.incorrect {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .result-screen {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius);
+      display: none;
+    }
+
+    .result-score {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .result-feedback {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+
+    .feedback-excellent {
+      background: rgba(0, 200, 83, 0.2);
+      border: 1px solid var(--success);
+    }
+
+    .feedback-good {
+      background: rgba(255, 170, 43, 0.2);
+      border: 1px solid var(--warning);
+    }
+
+    .feedback-keep {
+      background: rgba(255, 107, 107, 0.2);
+      border: 1px solid var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-subtle);
+      font-size: 0.875rem;
+      margin-top: 3rem;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .topic-card,
+      .modal-content,
+      .nav-link {
+        transition: none;
+      }
+      .topic-card::before {
+        transform: scaleX(1);
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .header-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .nav {
+        width: 100%;
+        gap: 0.5rem;
+      }
+
+      .nav-link {
+        width: 100%;
+        padding: 0.75rem;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 2rem 1rem;
+      }
+
+      .topics-grid {
+        gap: 1rem;
+      }
+
+      .topic-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg-atmosphere"></div>
+  <div class="noise-overlay"></div>
+
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <div class="logo"><i class="fas fa-brain"></i></div>
+        <h1>Engineering Mathematics-1</h1>
+      </div>
+      <nav class="nav">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#notes" class="nav-link" data-section="notes">Notes</a>
+        <a href="#quizzes" class="nav-link" data-section="quizzes">Quizzes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Welcome -->
+    <section id="home" class="hero animate-in delay-1">
+      <h1 class="hero-title">Engineering Mathematics-1</h1>
+      <p class="hero-subtitle">Comprehensive study material with topic-wise quizzes — Prepare for your exam with confidence</p>
+      <div>
+        <button class="btn" onclick="scrollToSection('notes')">Start Learning</button>
+        <button class="btn" style="background: var(--bg-subtle); margin-left: 1rem; border: 1px solid var(--text-subtle);" onclick="scrollToSection('quizzes')">Start Quiz</button>
+      </div>
+    </section>
+
+    <!-- Topics Grid -->
+    <section id="notes" class="section animate-in delay-2">
+      <div class="topics-grid">
+        <div class="topic-card" onclick="openModal('propositional')">
+          <div class="topic-icon"><i class="fas fa-brain"></i></div>
+          <h3>Propositional Logic</h3>
+          <p>Connectives, truth tables, De Morgan's Laws, tautologies &amp; contradictions</p>
+        </div>
+        <div class="topic-card" onclick="openModal('proofs')">
+          <div class="topic-icon"><i class="fas fa-chess-king"></i></div>
+          <h3>Proofs</h3>
+          <p>Direct, contradiction, contrapositive, induction &amp; chessboard tiling</p>
+        </div>
+        <div class="topic-card" onclick="openModal('knights')">
+          <div class="topic-icon"><i class="fas fa-user-tie"></i></div>
+          <h3>Knights &amp; Knaves</h3>
+          <p>Truth-tellers &amp; liars, case analysis, systematic solving</p>
+        </div>
+        <div class="topic-card" onclick="openModal('quantifiers')">
+          <div class="topic-icon"><i class="fas fa-signal"></i></div>
+          <h3>Quantifiers</h3>
+          <p>∀, ∃, negation, order, translations &amp; nested quantifiers</p>
+        </div>
+        <div class="topic-card" onclick="openModal('inference')">
+          <div class="topic-icon"><i class="fas fa-bars"></i></div>
+          <h3>Rules of Inference</h3>
+          <p>Modus Ponens, Modus Tollens, Hypothetical Syllogism, Resolution</p>
+        </div>
+        <div class="topic-card" onclick="openModal('formulas')">
+          <div class="topic-icon"><i class="fas fa-equals"></i></div>
+          <h3>Key Formulas</h3>
+          <p>De Morgan's, quantifier equivalences, important tautologies</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notes Modal -->
+    <section class="section">
+      <div id="notes-modal" class="modal">
+        <div class="modal-content">
+          <span class="modal-close" onclick="closeModal()">&times;</span>
+          <div id="modal-notes-content">
+            <!-- Content loaded dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notes Sections -->
+    <section id="notes" class="section">
+      <h2 style="color: var(--primary); margin: 2rem 0 1.5rem 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem;">Comprehensive Notes</h2>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="prop-logic">Propositional Logic</button>
+        <button class="tab-btn" data-tab="proofs">Proofs</button>
+        <button class="tab-btn" data-tab="knights">Knights &amp; Knaves</button>
+        <button class="tab-btn" data-tab="quantifiers">Quantifiers</button>
+        <button class="tab-btn" data-tab="inference">Rules of Inference</button>
+        <button class="tab-btn" data-tab="formulas">Key Formulas</button>
+      </div>
+
+      <div id="prop-logic" class="content-section active">
+        <h3>Propositional Logic</h3>
+        <p>Study the fundamentals of logical connectives and truth tables.</p>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li><strong>Negation (¬p):</strong> True when p is false, false when p is true</li>
+          <li><strong>Conjunction (p ∧ q):</strong> True only when both p and q are true</li>
+          <li><strong>Disjunction (p ∨ q):</strong> True when at least one is true</li>
+          <li><strong>Implication (p → q):</strong> False only when p is true and q is false</li>
+          <li><strong>Biimplication (p ↔ q):</strong> True when p and q have same truth value</li>
+        </ul>
+        <h4>Key Equivalences</h4>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li>p → q ≡ ¬p ∨ q</li>
+          <li>p → q ≡ ¬q → ¬p (contrapositive)</li>
+          <li>¬(p ∧ q) ≡ ¬p ∨ ¬q (De Morgan's Law)</li>
+          <li>¬(p ∨ q) ≡ ¬p ∧ ¬q (De Morgan's Law)</li>
+          <li>¬¬p ≡ p (Double Negation)</li>
+        </ul>
+        <h4>Tautologies &amp; Contradictions</h4>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li><strong>Tautology:</strong> Always true (e.g., p ∨ ¬p)</li>
+          <li><strong>Contradiction:</strong> Always false (e.g., p ∧ ¬p)</li>
+          <li>(p → q) ∨ (q → p) ≡ T — famous tautology</li>
+        </ul>
+        <div class="quiz-container" style="margin-top: 2rem;">
+          <div class="quiz-header">
+            <h2>Quick Quiz: Propositional Logic</h2>
+            <span class="quiz-score" id="quiz1-score">0/5</span>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz1-progress"></div></div>
+          <div id="quiz1-questions"></div>
+          <div id="quiz1-result" class="result-screen"></div>
+        </div>
+      </div>
+
+      <div id="proofs" class="content-section">
+        <h3>Proofs</h3>
+        <p>Master different proof techniques and logical reasoning.</p>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li><strong>Direct Proof:</strong> Assume p, deduce q to prove p → q</li>
+          <li><strong>Proof by Contradiction:</strong> Assume ¬q, derive contradiction, therefore q</li>
+          <li><strong>Proof by Contrapositive:</strong> Prove ¬q → ¬p to establish p → q</li>
+          <li><strong>Proof by Example:</strong> Demonstrate with specific case</li>
+          <li><strong>Mathematical Induction:</strong> Base case + inductive step</li>
+        </ul>
+        <h4>Chessboard Tiling Problem</h4>
+        <p style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem; font-style: italic;">
+          A standard 8×8 chessboard has 32 black + 32 white squares. A 1×2 domino tile always covers one black and one white square.
+        </p>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li>Removing two opposite corners (both same color) → 30 one color, 32 other → <strong>impossible</strong> to tile</li>
+          <li>Removing two adjacent corners (one each color) → balanced → <strong>possible</strong> (though not guaranteed)</li>
+        </ul>
+        <h4>Key Quote</h4>
+        <p style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem; font-family: 'DM Sans', sans-serif; font-style: italic;">
+          "Proofs are to mathematics what spelling is to poetry." — <em>Vladimir Arnold</em>
+        </p>
+        <div class="quiz-container" style="margin-top: 2rem;">
+          <div class="quiz-header">
+            <h2>Quick Quiz: Proofs</h2>
+            <span class="quiz-score" id="quiz2-score">0/5</span>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz2-progress"></div></div>
+          <div id="quiz2-questions"></div>
+          <div id="quiz2-result" class="result-screen"></div>
+        </div>
+      </div>
+
+      <div id="knights" class="content-section">
+        <h3>Knights &amp; Knaves</h3>
+        <p>Island of Knights (always truth) and Knaves (always liars). Systematic case analysis.</p>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li><strong>Knights:</strong> Always tell the truth</li>
+          <li><strong>Knaves:</strong> Always lie</li>
+          <li>Test both cases: assume each person is a Knight, check consistency</li>
+          <li>If a statement "I ∧ K" is made and the speaker is a Knave, the statement must be false</li>
+          <li>¬(I ∧ K) ≡ ¬I ∨ ¬K — De Morgan's Law applies!</li>
+        </ul>
+        <h4>Sample Problem</h4>
+        <p style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem; background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); font-style: italic;">
+          Karan says: "Isha is a knight and I am a knight." Isha says: "Karan is a knave or I am a knave."
+        </p>
+        <ol style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem; padding-left: 1.5rem;">
+          <li>Assume Karan is Knight → his statement true → both are knights → but Isha's statement would be false → contradiction</li>
+          <li>Assume Karan is Knave → his statement false → ¬(I ∧ K) ≡ ¬I ∨ ¬K → since Karan is knave (K=False), ¬K=True → statement automatically false → consistent</li>
+          <li>Isha's statement ¬K ∨ ¬I = True ∨ ¬I = True → Isha tells truth → Isha is Knight</li>
+        </ol>
+        <strong style="color: var(--primary);">Conclusion:</strong> <span style="color: var(--text)">Karan is a knave, Isha is a knight</span>
+        <div class="quiz-container" style="margin-top: 2rem;">
+          <div class="quiz-header">
+            <h2>Quick Quiz: Knights &amp; Knaves</h2>
+            <span class="quiz-score" id="quiz3-score">0/5</span>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz3-progress"></div></div>
+          <div id="quiz3-questions"></div>
+          <div id="quiz3-result" class="result-screen"></div>
+        </div>
+      </div>
+
+      <div id="quantifiers" class="content-section">
+        <h3>Predicate Logic &amp; Quantifiers</h3>
+        <p>Express statements about "all" and "some" using ∀ and ∃.</p>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li><strong>Universal Quantifier (∀):</strong> "For all", "For every", "Each"</li>
+          <li>Example: "Every student passed" → ∀x Student(x) → Passed(x)</li>
+          <li><strong>Existential Quantifier (∃):</strong> "There exists", "For some", "At least one"</li>
+          <li>Example: "Some students scored full marks" → ∃x Student(x) ∧ FullMarks(x)</li>
+        </ul>
+        <h4>Translation Examples</h4>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li>"Every student solved at least one problem": ∀x (Student(x) → ∃y (Problem(y) ∧ Solved(x,y)))</li>
+          <li>"Some real numbers are rational": ∃x (Real(x) ∧ Rational(x))</li>
+          <li>"Gold or silver ornaments are precious": ∀x ((Gold(x) ∨ Silver(x)) → Precious(x))</li>
+        </ul>
+        <h4>Negation Rules</h4>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li>¬(∀x P(x)) ≡ ∃x ¬P(x)</li>
+          <li>¬(∃x P(x)) ≡ ∀x ¬P(x)</li>
+        </ul>
+        <h4>Order Matters!</h4>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li>∀x∃y(x+y=0) — TRUE (for each x, choose y = -x)</li>
+          <li>∃y∀x(x+y=0) — FALSE (no single y works for all x)</li>
+        </ul>
+        <div class="quiz-container" style="margin-top: 2rem;">
+          <div class="quiz-header">
+            <h2>Quick Quiz: Quantifiers</h2>
+            <span class="quiz-score" id="quiz4-score">0/5</span>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz4-progress"></div></div>
+          <div id="quiz4-questions"></div>
+          <div id="quiz4-result" class="result-screen"></div>
+        </div>
+      </div>
+
+      <div id="inference" class="content-section">
+        <h3>Rules of Inference</h3>
+        <p>Valid argument patterns used to derive conclusions from premises.</p>
+        <table style="width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0;">
+          <tr style="background: var(--bg-subtle);">
+            <th style="padding: 0.75rem; border-radius: var(--radius) 0 0 var(--radius);" style="color: var(--text-subtle;">Rule</th>
+            <th style="padding: 0.75rem; border-radius: 0 var(--radius) var(--radius) 0; color: var(--text-subtle;">Form</th>
+            <th style="padding: 0.75rem; border-radius: var(--radius) 0 0 var(--radius); color: var(--text-subtle;">Tautology</th>
+          </tr>
+          <tr>
+            <td style="color: var(--primary);" style="padding: 0.75rem;">Modus Ponens</td>
+            <td style="padding: 0.75rem;">p, p → q ∴ q</td>
+            <td style="padding: 0.75rem;">(p ∧ (p → q)) → q</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem;">Modus Tollens</td>
+            <td style="padding: 0.75rem;">¬q, p → q ∴ ¬p</td>
+            <td style="padding: 0.75rem;">(¬q ∧ (p → q)) → ¬p</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem;">Hypothetical Syllogism</td>
+            <td style="padding: 0.75rem;">p → q, q → r ∴ p → r</td>
+            <td style="padding: 0.75rem;">((p → q) ∧ (q → r)) → (p → r)</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem;">Disjunctive Syllogism</td>
+            <td style="padding: 0.75rem;">p ∨ q, ¬p ∴ q</td>
+            <td style="padding: 0.75rem;">((p ∨ q) ∧ ¬p) → q</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem;">Addition</td>
+            <td style="padding: 0.75rem;">p ∴ p ∨ q</td>
+            <td style="padding: 0.75rem;">p → (p ∨ q)</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem;">Simplification</td>
+            <td style="padding: 0.75rem;">p ∧ q ∴ p</td>
+            <td style="padding: 0.75rem;">(p ∧ q) → p</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem;">Conjunction</td>
+            <td style="padding: 0.75rem;">p, q ∴ p ∧ q</td>
+            <td style="padding: 0.75rem;">(p ∧ q) → (p ∧ q)</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem;">Resolution</td>
+            <td style="padding: 0.75rem;">p ∨ q, ¬p ∨ r ∴ q ∨ r</td>
+            <td style="padding: 0.75rem;">((p ∨ q) ∧ (¬p ∨ r)) → (q ∨ r)</td>
+          </tr>
+        </table>
+        <h4>Fallacies (Invalid)</h4>
+        <ul style="color: var(--text-subtle); margin: 1rem 0 1.5rem 1.5rem;">
+          <li><strong>Affirming the Conclusion:</strong> p → q, therefore p — <em>converse error</em></li>
+          <li><strong>Denying the Hypothesis:</strong> p → q, therefore ¬q — <em>inverse error</em></li>
+        </ul>
+        <div class="quiz-container" style="margin-top: 2rem;">
+          <div class="quiz-header">
+            <h2>Quick Quiz: Rules of Inference</h2>
+            <span class="quiz-score" id="quiz5-score">0/5</span>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz5-progress"></div></div>
+          <div id="quiz5-questions"></div>
+          <div id="quiz5-result" class="result-screen"></div>
+        </div>
+      </div>
+
+      <div id="formulas" class="content-section">
+        <h3>Key Formulas &amp; Equivalences Summary</h3>
+        <div class="stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+          <div class="stat" style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); text-align: center;">
+            <div class="stat-number" id="formula-count">31</div>
+            <div class="stat-label" style="font-size: 0.75rem; color: var(--text-subtle);">Equivalences</div>
+          </div>
+          <div class="stat" style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); text-align: center;">
+            <div class="stat-number" id="rule-count">8</div>
+            <div class="stat-label" style="font-size: 0.75rem; color: var(--text-subtle);">Inference Rules</div>
+          </div>
+          <div class="stat" style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); text-align: center;">
+            <div class="stat-number" id="quant-count">2</div>
+            <div class="stat-label" style="font-size: 0.75rem; color: var(--text-subtle);">Quantifier Negations</div>
+          </div>
+        </div>
+
+        <h4 style="color: var(--primary); margin: 1.5rem 0 1rem 0; font-family: 'Space Grotesk', sans-serif; font-size: 1rem;">Logical Equivalences (Conditional Statements)</h4>
+        <pre style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; overflow-x: auto; font-family: 'DM Sans', monospace; font-size: 0.8rem;">
+<code>
+p → q ≡ ¬p ∨ q              (Implication)
+p → q ≡ ¬q → ¬p             (Contrapositive)
+p ∨ q ≡ ¬p → q
+p ∧ q ≡ ¬(p → ¬q)
+¬(p → q) ≡ p ∧ ¬q
+(p → q) ∧ (p → r) ≡ p → (q ∧ r)
+(p → r) ∧ (q → r) ≡ (p ∨ q) → r
+(p → q) ∨ (p → r) ≡ p → (q ∨ r)
+(p → r) ∨ (q → r) ≡ (p ∧ q) → r
+</code></pre>
+
+        <h4 style="color: var(--primary); margin: 1.5rem 0 1rem 0; font-family: 'Space Grotesk', sans-serif; font-size: 1rem;">De Morgan's Laws</h4>
+        <pre style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; overflow-x: auto; font-family: 'DM Sans', monospace; font-size: 0.8rem;">
+<code>
+¬(p ∧ q) ≡ ¬p ∨ ¬q
+¬(p ∨ q) ≡ ¬p ∧ ¬q
+</code></pre>
+
+        <h4 style="color: var(--primary); margin: 1.5rem 0 1rem 0; font-family: 'Space Grotesk', sans-serif; font-size: 1rem;">Quantifier Negations</h4>
+        <pre style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; overflow-x: auto; font-family: 'DM Sans', monospace; font-size: 0.8rem;">
+<code>
+¬(∀x P(x)) ≡ ∃x ¬P(x)
+¬(∃x P(x)) ≡ ∀x ¬P(x)
+</code></pre>
+
+        <h4 style="color: var(--primary); margin: 1.5rem 0 1rem 0; font-family: 'Space Grotesk', sans-serif; font-size: 1rem;">Key Tautologies</h4>
+        <pre style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; overflow-x: auto; font-family: 'DM Sans', monospace; font-size: 0.8rem;">
+<code>
+(p → q) ∨ (q → p) ≡ T             (Always true)
+¬(p → q) ≡ p ∧ ¬q
+(p ∧ q) ∨ (p ∧ ¬q) ≡ p
+[(p ∨ q) ∧ (¬p ∨ q)] ∧ ¬q ≡ F     (Contradiction)
+</code></pre>
+
+        <h4 style="color: var(--primary); margin: 1.5rem 0 1rem 0; font-family: 'Space Grotesk', sans-serif; font-size: 1rem;">Resolution Rule</h4>
+        <pre style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; overflow-x: auto; font-family: 'DM Sans', monospace; font-size: 0.8rem;">
+<code>
+(p ∨ q) ∧ (¬p ∨ r) → (q ∨ r)
+The resolvent is q ∨ r
+</code></pre>
+
+        <h4 style="color: var(--primary); margin: 1.5rem 0 1rem 0; font-family: 'Space Grotesk', sans-serif; font-size: 1rem;">Quantifier Order</h4>
+        <pre style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; overflow-x: auto; font-family: 'DM Sans', monospace; font-size: 0.8rem;">
+<code>
+∀x∃y P(x,y): For each x, find (possibly different) y that works
+∃y∀x P(x,y): One y works for all x — much stronger claim
+</code></pre>
+      </div>
+    </section>
+
+    <!-- Quizzes Section -->
+    <section id="quizzes" class="section">
+      <h2 style="color: var(--primary); margin: 2rem 0 1.5rem 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem;"><i class="fas fa-question"></i> Topic-wise Quizzes</h2>
+      <p style="color: var(--text-subtle); margin-bottom: 2rem; max-width: 600px;">Test your knowledge with 10-question quizzes for each topic. Each quiz is randomly generated from a question bank.</p>
+      <div class="topics-grid" style="gap: 1rem; margin-top: 1rem;">
+        <div class="topic-card" onclick="startQuiz('propositional')">
+          <div class="topic-icon"><i class="fas fa-brain"></i></div>
+          <h3>Propositional Logic</h3>
+          <p>10 questions on connectives, equivalences, tautologies</p>
+        </div>
+        <div class="topic-card" onclick="startQuiz('proofs')">
+          <div class="topic-icon"><i class="fas fa-chess-king"></i></div>
+          <h3>Proofs</h3>
+          <p>10 questions on proof techniques &amp; chessboard</p>
+        </div>
+        <div class="topic-card" onclick="startQuiz('knights')">
+          <div class="topic-icon"><i class="fas fa-user-tie"></i></div>
+          <h3>Knights &amp; Knaves</h3>
+          <p>10 questions on truth-tellers &amp; liars</p>
+        </div>
+        <div class="topic-card" onclick="startQuiz('quantifiers')">
+          <div class="topic-icon"><i class="fas fa-signal"></i></div>
+          <h3>Quantifiers</h3>
+          <p>10 questions on ∀, ∃, negation, order</p>
+        </div>
+        <div class="topic-card" onclick="startQuiz('inference')">
+          <div class="topic-icon"><i class="fas fa-bars"></i></div>
+          <h3>Rules of Inference</h3>
+          <p>10 questions on inference rules &amp; fallacies</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p style="color: var(--text-subtle);">© 2026 Engineering Mathematics-1 Study Hub • Made with ❤️ for exam preparation</p>
+    </footer>
+  </main>
+
+  <!-- Modal HTML -->
+  <div id="notes-modal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <div id="modal-notes-content">
+        <!-- Content loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== QUIZ DATA =====
+
+    const propositionalQuestions = [
+      { q: "What is the negation of p ∧ q?", options: ["¬p ∧ ¬q", "¬p ∨ ¬q", "p ∨ q", "p ∧ q"], answer: "¬p ∨ ¬q" },
+      { q: "p → q is logically equivalent to which?", options: ["¬p ∨ q", "p ∧ ¬q", "¬p ∧ q", "p ∨ ¬q"], answer: "¬p ∨ q" },
+      { q: "Which of the following is a tautology?", options: ["p ∧ ¬p", "p ∨ ¬p", "p → ¬p", "¬p → p"], answer: "p ∨ ¬p" },
+      { q: "De Morgan's Law: ¬(p ∨ q) ≡?", options: ["¬p ∨ ¬q", "¬p ∧ ¬q", "p ∨ q", "p ∧ q"], answer: "¬p ∧ ¬q" },
+      { q: "The contrapositive of p → q is?", options: ["¬q → ¬p", "¬p → ¬q", "q → p", "¬q → p"], answer: "¬q → ¬p" },
+      { q: "If p → q and q → r, what can we conclude?", options: ["p → r", "r → p", "p ∧ r", "p ∨ r"], answer: "p → r" },
+      { q: "p → q ≡?", options: ["¬p ∨ q", "p ∨ q", "¬p ∧ q", "p ∧ ¬q"], answer: "¬p ∨ q" },
+      { q: "Which is NOT a logical equivalence?", options: ["p → q ≡ ¬p ∨ q", "p → q ≡ q → p", "¬(p ∧ q) ≡ ¬p ∨ ¬q", "¬(p ∨ q) ≡ ¬p ∧ ¬q"], answer: "p → q ≡ q → p" },
+      { q: "p ↔ q is true when?", options: ["p and q have same truth value", "p is true, q is false", "p is false, q is true", "both false"], answer: "p and q have same truth value" },
+      { q: "¬(p → q) ≡?", options: ["p ∧ ¬q", "¬p ∨ q", "p → ¬q", "¬p → q"], answer: "p ∧ ¬q" }
+    ];
+
+    const proofsQuestions = [
+      { q: "What is a direct proof?", options: ["Assume p and deduce q", "Assume ¬q and derive contradiction", "Prove ¬q → ¬p", "Give a specific example"], answer: "Assume p and deduce q" },
+      { q: "In proof by contradiction, we assume?", options: ["¬q and derive contradiction", "p and q are true", "p → q is false", "Both A and C"], answer: "¬q and derive contradiction" },
+      { q: "Contrapositive of p → q is?", options: ["¬q → ¬p", "¬p → ¬q", "q → p", "p → ¬q"], answer: "¬q → ¬p" },
+      { q: "Chessboard with two opposite corners removed: can it be tiled with 1×2 dominoes?", options: ["No, impossible", "Yes, always possible", "Depends on board size", "Only if 4×4"], answer: "No, impossible" },
+      { q: "Why can't an 8×8 board with opposite corners be tiled?", options: ["30 black + 32 white, imbalance", "Tiles cover 2 black", "Corners are same color", "Both A and C"], answer: "Both A and C" },
+      { q: "Proof by example is used to?", options: ["Demonstrate possibility or impossibility", "Prove universal statements", "Use induction", "Solve equations"], answer: "Demonstrate possibility or impossibility" },
+      { q: "Mathematical induction requires?", options: ["Base case + inductive step", "Just the base case", "Just the inductive step", "A counterexample"], answer: "Base case + inductive step" },
+      { q: "Vladimir Arnold said: 'Proofs are to mathematics what?'", options: ["Spelling is to poetry", "Calculating is to art", "Logic is to language", "Rigor is to science"], answer: "Spelling is to poetry" },
+      { q: "In proof by contrapositive, we prove?", options: ["¬q → ¬p to establish p → q", "p → q directly", "¬p → ¬q to establish q → p", "Both A and B"], answer: "¬q → ¬p to establish p → q" },
+      { q: "Proof by contradiction is also called?", options: ["reductio ad absurdum", "direct proof", "inductive proof", "proof by example"], answer: "reductio ad absurdum" }
+    ];
+
+    const knightsQuestions = [
+      { q: "Knights always:", options: ["Tell the truth", "Lie", "Toggle between truth/lie", "Remain silent"], answer: "Tell the truth" },
+      { q: "Knaves always:", options: ["Tell the truth", "Lie", "Toggle between truth/lie", "Remain silent"], answer: "Lie" },
+      { q: "Karan says 'Isha is a knight and I am a knight.' If Karan is a knave, what must be true?", options: ["His statement is false", "Both are knights", "Both are knaves", "Isha is a knave"], answer: "His statement is false" },
+      { q: "¬(I ∧ K) is logically equivalent to?", options: ["¬I ∨ ¬K", "I ∧ K", "¬I ∧ ¬K", "I ∨ K"], answer: "¬I ∨ ¬K" },
+      { q: "In Knights & Knaves, when testing cases, we assume each person is?", options: ["A Knight", "A Knave", "Either", "Neither"], answer: "A Knight" },
+      { q: "If a person says 'I am a knave,' what can we conclude?", options: ["Paradox - cannot determine", "They are a knight", "They are a knave", "They toggle"], answer: "Paradox - cannot determine" },
+      { q: "De Morgan's Laws apply in Knights & Knaves when?", options: ["Negating compound statements", "All the time", "Only with knights", "Only with knaves"], answer: "Negating compound statements" },
+      { q: "If A says 'We are both knights' and B says 'We are both knaves,' what is the solution?", options: ["A=knave, B=knight", "A=knight, B=knave", "Both knaves", "Both knights"], answer: "A=knave, B=knight" },
+      { q: "The key strategy in Knights & Knaves is?", options: ["Systematic case analysis", "Guessing", "Truth tables only", "Asking others"], answer: "Systematic case analysis" },
+      { q: "If A says 'B is a knave' and B says 'A is a knight,' what can we conclude?", options: ["Depends on actual types", "A=knight, B=knave", "A=knave, B=knight", "Both knights"], answer: "Depends on actual types" }
+    ];
+
+    const quantifierQuestions = [
+      { q: "∀x means?", options: ["For all / For every", "There exists", "At least one", "Exactly one"], answer: "For all / For every" },
+      { q: "∃x means?", options: ["There exists / At least one", "For all", "Exactly one", "No one"], answer: "There exists / At least one" },
+      { q: "Negation of ∀x P(x) is?", options: ["∃x ¬P(x)", "∀x ¬P(x)", "¬∃x P(x)", "Both A and C"], answer: "∃x ¬P(x)" },
+      { q: "Negation of ∃x P(x) is?", options: ["∀x ¬P(x)", "∃x ¬P(x)", "¬∀x P(x)", "Both A and C"], answer: "∀x ¬P(x)" },
+      { q: "∀x∃y(x+y=0) over real numbers is?", options: ["TRUE", "FALSE", "Depends on x", "Always undefined"], answer: "TRUE" },
+      { q: "∃y∀x(x+y=0) over real numbers is?", options: ["TRUE", "FALSE", "Depends on y", "True for y=0"], answer: "FALSE" },
+      { q: "Every student in the class solved at least one problem: ∀x (Student(x) → ∃y (Problem(y) ∧ Solved(x,y)))", options: ["Correct translation", "Wrong", "Maybe", "Need more info"], answer: "Correct translation" },
+      { q: "Some real numbers are rational: ∃x (Real(x) ∧ Rational(x))", options: ["Correct", "Wrong", "Partially", "Unknown"], answer: "Correct" },
+      { q: "Gold or silver ornaments are precious: ∀x ((Gold(x) ∨ Silver(x)) → Precious(x))", options: ["Correct", "Wrong", "Partially", "Reverse quantifiers"], answer: "Correct" },
+      { q: "Quantifier order matters: ∀x∃y ≠ ∃y∀x is?", options: ["TRUE", "FALSE", "Sometimes", "Only with numbers"], answer: "TRUE" }
+    ];
+
+    const inferenceQuestions = [
+      { q: "Modus Ponens: From p and p → q, we conclude?", options: ["q", "¬q", "p ∧ q", "p ∨ q"], answer: "q" },
+      { q: "Modus Tollens: From ¬q and p → q, we conclude?", options: ["¬p", "p", "q", "¬p ∧ q"], answer: "¬p" },
+      { q: "Hypothetical Syllogism: From p → q and q → r, we conclude?", options: ["p → r", "r → p", "p ∧ r", "p ∨ r"], answer: "p → r" },
+      { q: "Disjunctive Syllogism: From p ∨ q and ¬p, we conclude?", options: ["q", "¬q", "p", "p ∧ q"], answer: "q" },
+      { q: "Addition: From p, we conclude?", options: ["p ∨ q", "p ∧ q", "¬p", "p → q"], answer: "p ∨ q" },
+      { q: "Simplification: From p ∧ q, we conclude?", options: ["p (or q)", "p ∨ q", "¬p", "¬q"], answer: "p (or q)" },
+      { q: "Resolution: From p ∨ q and ¬p ∨ r, we conclude?", options: ["q ∨ r", "p ∨ r", "q ∧ r", "¬q ∨ ¬r"], answer: "q ∨ r" },
+      { q: "Affirming the conclusion (fallacy): From p → q and q, we conclude?", options: ["p", "¬p", "q", "Cannot conclude"], answer: "p" },
+      { q: "Denying the hypothesis (fallacy): From p → q and ¬p, we conclude?", options: ["¬q", "q", "¬p", "Cannot conclude"], answer: "¬q" },
+      { q: "If it rains (p → q), it becomes wet (q). It is NOT wet (¬q). Therefore, it is NOT raining (¬p). This is?", options: ["Modus Tollens", "Modus Ponens", "Fallacy", "Invalid"], answer: "Modus Tollens" }
+    ];
+
+    // ===== QUIZ STATE =====
+
+    let currentQuiz = null;
+    let score = 0;
+    let total = 0;
+
+    // ===== RENDER QUESTIONS =====
+
+    function renderQuestions(questions, quizNum) {
+      const container = document.getElementById(`quiz${quizNum}-questions`);
+      container.innerHTML = '';
+
+      questions.forEach((q, i) => {
+        const btns = q.options.map((opt, j) => `
+          <button class="option-btn"
+                  data-question="${i}"
+                  data-answer="${opt}"
+                  onclick="selectAnswer(${quizNum}, ${i}, '${opt}')">
+            ${opt}
+          </button>`
+        ).join('');
+
+        container.innerHTML += `
+          <div class="question">
+            <span class="question-number">Q${i + 1}</span>
+            <div class="question-text">${q.q}</div>
+            <div class="options">${btns}</div>
+          </div>`
+        ;
+      });
+    }
+
+    function selectAnswer(quizNum, qIndex, answer) {
+      const container = document.getElementById(`quiz${quizNum}-questions`);
+      const questionBlock = container.querySelectorAll('.question')[qIndex];
+      const buttons = questionBlock.querySelectorAll('.option-btn');
+
+      // Prevent multiple clicks on same question
+      if (questionBlock.dataset.answered === 'true') return;
+      questionBlock.dataset.answered = 'true';
+
+      // Mark selected
+      const clickedBtn = Array.from(buttons).find(btn => btn.dataset.answer === answer);
+      if (clickedBtn) {
+        clickedBtn.classList.add('selected');
+      }
+
+      // Find correct answer and mark it
+      const questionData = currentQuiz.questions[qIndex];
+      buttons.forEach(btn => {
+        if (btn.dataset.answer === questionData.answer) {
+          btn.classList.add('correct');
+        } else if (btn.dataset.answer === answer) {
+          btn.classList.add('incorrect');
+        }
+      });
+
+      if (answer === questionData.answer) score++;
+      total++;
+
+      updateScore(quizNum);
+
+      // If all questions answered, show result
+      if (total === currentQuiz.questions.length) {
+        submitQuiz(quizNum);
+      }
+    }
+
+    function updateScore(quizNum) {
+      document.getElementById(`quiz${quizNum}-score`).textContent = `${score}/${currentQuiz.questions.length}`;
+      const progress = (score / currentQuiz.questions.length) * 100;
+      document.getElementById(`quiz${quizNum}-progress`).style.width = `${progress}%`;
+    }
+
+    // ===== QUIZ START =====
+
+    function startQuiz(topic) {
+      // Find the quiz number mapping
+      const topicToNum = {
+        'propositional': 1,
+        'proofs': 2,
+        'knights': 3,
+        'quantifiers': 4,
+        'inference': 5
+      };
+      const quizNum = topicToNum[topic] || 1;
+
+      // Show the corresponding content section
+      const tabBtn = document.querySelector(`.tab-btn[data-tab="${topic === 'propositional' ? 'prop-logic' : topic}"]`);
+      if (tabBtn) tabBtn.click();
+
+      let questions;
+      switch(topic) {
+        case 'propositional': questions = propositionalQuestions; break;
+        case 'proofs': questions = proofsQuestions; break;
+        case 'knights': questions = knightsQuestions; break;
+        case 'quantifiers': questions = quantifierQuestions; break;
+        case 'inference': questions = inferenceQuestions; break;
+        default: questions = propositionalQuestions;
+      }
+
+      // Shuffle questions
+      const shuffled = [...questions].sort(() => Math.random() - 0.5);
+      currentQuiz = { questions: shuffled, topic, num: quizNum };
+      score = 0;
+      total = 0;
+
+      renderQuestions(shuffled, quizNum);
+      document.getElementById(`quiz${quizNum}-score`).textContent = `0/${shuffled.length}`;
+      document.getElementById(`quiz${quizNum}-progress`).style.width = `0%`;
+      document.getElementById(`quiz${quizNum}-result`).style.display = 'none';
+
+      // Scroll to the specific quiz
+      document.getElementById(`quiz${quizNum}-questions`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function submitQuiz(quizNum) {
+      const resultDiv = document.getElementById(`quiz${quizNum}-result`);
+      const percentage = (score / currentQuiz.questions.length) * 100;
+
+      let feedbackClass, feedbackText;
+      if (percentage >= 80) {
+        feedbackClass = 'feedback-excellent';
+        feedbackText = "Excellent! You mastered this topic! 🎉";
+      } else if (percentage >= 60) {
+        feedbackClass = 'feedback-good';
+        feedbackText = "Great job! You're doing well. Keep practicing! 👍";
+      } else if (percentage >= 40) {
+        feedbackClass = 'feedback-keep';
+        feedbackText = "Good effort! Review the concepts and try again! 📚";
+      } else {
+        feedbackClass = 'feedback-keep';
+        feedbackText = "Keep studying! Review the material and retake the quiz! 💪";
+      }
+
+      resultDiv.innerHTML = `
+        <div class="result-score">${score}/${currentQuiz.questions.length} (${Math.round(percentage)}%)</div>
+        <div class="result-feedback ${feedbackClass}">${feedbackText}</div>
+        <button onclick="retakeQuiz(${quizNum})" style="margin-top: 1rem; padding: 0.5rem 1rem; background: var(--primary); color: var(--bg); border: none; border-radius: var(--radius); cursor: pointer;">Retake Quiz</button>
+      `;
+      resultDiv.style.display = 'block';
+    }
+
+    function retakeQuiz(quizNum) {
+      score = 0;
+      total = 0;
+      const shuffled = [...currentQuiz.questions].sort(() => Math.random() - 0.5);
+      currentQuiz.questions = shuffled; // Update currentQuiz with new shuffle
+      renderQuestions(shuffled, quizNum);
+      document.getElementById(`quiz${quizNum}-score`).textContent = `0/${shuffled.length}`;
+      document.getElementById(`quiz${quizNum}-progress`).style.width = `0%`;
+      document.getElementById(`quiz${quizNum}-result`).style.display = 'none';
+    }
+
+    // ===== MODAL FUNCTIONS =====
+
+    function openModal(tabName) {
+      closeModal();
+      const modal = document.getElementById('notes-modal');
+      const tabContent = document.getElementById(tabName).innerHTML;
+      document.getElementById('modal-notes-content').innerHTML = tabContent;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('notes-modal').classList.remove('active');
+    }
+
+    // ===== TAB SWITCHING =====
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ===== CLICK OUTSIDE MODAL =====
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('notes-modal');
+      if (event.target == modal) {
+        modal.classList.remove('active');
+      }
+    }
+
+    // ===== SMOOTH SCROLL =====
+
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ===== INITIALIZE ON LOAD =====
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Don't auto-start quiz - let user choose
+
+      // Smooth reveal for topic cards on scroll
+      const observerOptions = {
+        threshold: 0.2,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Observe topic cards
+      document.querySelectorAll('.topic-card').forEach((card, i) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+      });
+
+      // Observe quiz section
+      const quizSection = document.getElementById('quizzes');
+      if (quizSection) {
+        quizSection.style.opacity = '0';
+        quizSection.style.transform = 'translateY(20px)';
+        quizSection.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(quizSection);
+      }
+    });
+  </script>
+</body>
+</html>
